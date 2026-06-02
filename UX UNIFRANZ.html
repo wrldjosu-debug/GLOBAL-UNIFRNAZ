@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalUNIFRANZ – Internacionalización Académica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --orange: #FF6B00;
+  --orange-soft: #FF8C42;
+  --black: #0F0F0F;
+  --dark: #1A1A1A;
+  --white: #FFFFFF;
+  --gray: #E5E7EB;
+  --gray-mid: #6B7280;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --orange-glow: rgba(255,107,0,0.15);
+  --orange-glow-strong: rgba(255,107,0,0.3);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:#0F0F0F;color:#fff;font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.6;}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif;line-height:1.15;}
+a{text-decoration:none;color:inherit;}
+img{max-width:100%;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:#0F0F0F;}
+::-webkit-scrollbar-thumb{background:var(--orange);border-radius:2px;}
+
+/* NOISE TEXTURE OVERLAY */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:0.4;
+}
+
+/* ==================== NAVBAR ==================== */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:0 2rem;
+  height:68px;display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.4s ease;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(15,15,15,0.85);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--glass-border);
+}
+.nav-logo{
+  font-family:'Syne',sans-serif;
+  font-weight:800;font-size:1.25rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.nav-logo span{color:var(--orange);}
+.logo-dot{
+  width:8px;height:8px;
+  background:var(--orange);
+  border-radius:50%;
+  box-shadow:0 0 12px var(--orange);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.6;transform:scale(1.3);}}
+.nav-links{display:flex;align-items:center;gap:2rem;}
+.nav-links a{
+  font-size:0.875rem;font-weight:500;
+  color:rgba(255,255,255,0.7);
+  transition:color 0.2s;
+  letter-spacing:0.01em;
+}
+.nav-links a:hover{color:#fff;}
+.nav-cta{
+  background:var(--orange);
+  color:#fff!important;
+  padding:0.5rem 1.25rem;
+  border-radius:6px;
+  font-weight:600!important;
+  font-size:0.875rem!important;
+  transition:all 0.2s!important;
+  box-shadow:0 0 20px rgba(255,107,0,0.3);
+}
+.nav-cta:hover{
+  background:var(--orange-soft)!important;
+  box-shadow:0 0 30px rgba(255,107,0,0.5)!important;
+  transform:translateY(-1px);
+}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{width:22px;height:2px;background:#fff;transition:all 0.3s;}
+.mobile-menu{
+  display:none;position:fixed;
+  top:68px;left:0;right:0;
+  background:rgba(15,15,15,0.97);
+  backdrop-filter:blur(20px);
+  padding:1.5rem 2rem;
+  border-bottom:1px solid var(--glass-border);
+  flex-direction:column;gap:1rem;
+  z-index:999;
+}
+.mobile-menu a{
+  font-size:1rem;font-weight:500;
+  color:rgba(255,255,255,0.7);
+  padding:0.5rem 0;
+  border-bottom:1px solid var(--glass-border);
+}
+.mobile-menu.open{display:flex;}
+
+/* ==================== HERO ==================== */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding:120px 2rem 80px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 60% 30%, rgba(255,107,0,0.12) 0%, transparent 70%),
+             radial-gradient(ellipse 40% 40% at 80% 70%, rgba(255,140,66,0.08) 0%, transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size:60px 60px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+}
+.hero-orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  animation:float 8s ease-in-out infinite;
+}
+.orb1{width:400px;height:400px;background:rgba(255,107,0,0.15);top:-100px;right:10%;animation-delay:0s;}
+.orb2{width:250px;height:250px;background:rgba(255,140,66,0.1);bottom:20%;left:5%;animation-delay:3s;}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.05);}}
+.hero-inner{
+  max-width:1200px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+  position:relative;z-index:2;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--glass);border:1px solid var(--glass-border);
+  padding:0.4rem 1rem;border-radius:100px;
+  font-size:0.8rem;color:var(--orange-soft);
+  margin-bottom:1.5rem;
+  backdrop-filter:blur(10px);
+}
+.hero-badge::before{
+  content:'';width:6px;height:6px;background:var(--orange);
+  border-radius:50%;box-shadow:0 0 8px var(--orange);
+  animation:pulse 1.5s ease-in-out infinite;
+}
+.hero h1{
+  font-size:clamp(2.5rem,5vw,4rem);
+  font-weight:800;
+  line-height:1.1;
+  margin-bottom:1.5rem;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--orange),var(--orange-soft),#FFB366);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:1.1rem;color:rgba(255,255,255,0.6);
+  max-width:480px;margin-bottom:2.5rem;
+  font-weight:300;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--orange);
+  color:#fff;padding:0.85rem 1.75rem;
+  border-radius:8px;font-weight:600;
+  font-size:0.95rem;font-family:'Syne',sans-serif;
+  border:none;cursor:pointer;
+  box-shadow:0 0 30px rgba(255,107,0,0.4);
+  transition:all 0.25s;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 0 50px rgba(255,107,0,0.6);}
+.btn-secondary{
+  background:transparent;
+  color:#fff;padding:0.85rem 1.75rem;
+  border-radius:8px;font-weight:500;
+  font-size:0.95rem;font-family:'Syne',sans-serif;
+  border:1px solid var(--glass-border);cursor:pointer;
+  backdrop-filter:blur(10px);
+  transition:all 0.25s;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-secondary:hover{background:var(--glass);border-color:rgba(255,107,0,0.4);transform:translateY(-2px);}
+.hero-visual{position:relative;}
+.hero-card-main{
+  background:rgba(26,26,26,0.9);
+  border:1px solid var(--glass-border);
+  border-radius:16px;
+  padding:1.5rem;
+  backdrop-filter:blur(20px);
+  position:relative;
+  overflow:hidden;
+}
+.hero-card-main::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--orange),var(--orange-soft),transparent);
+}
+.dashboard-preview{
+  display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;
+  margin-bottom:0.75rem;
+}
+.dp-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:10px;padding:1rem;
+}
+.dp-label{font-size:0.7rem;color:var(--gray-mid);margin-bottom:0.25rem;text-transform:uppercase;letter-spacing:0.05em;}
+.dp-value{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;color:var(--orange);}
+.dp-sub{font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:0.15rem;}
+.dp-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:0.5rem;overflow:hidden;}
+.dp-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--orange-soft));border-radius:2px;animation:barGrow 2s ease-out 0.5s both;}
+@keyframes barGrow{from{width:0;}to{width:var(--w);}}
+.dp-status{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:10px;padding:0.875rem;
+}
+.dp-status-row{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:0.8rem;color:rgba(255,255,255,0.6);
+  padding:0.35rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.dp-status-row:last-child{border-bottom:none;}
+.dp-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+.dp-dot.green{background:#22C55E;box-shadow:0 0 6px #22C55E;}
+.dp-dot.orange{background:var(--orange);box-shadow:0 0 6px var(--orange);}
+.dp-dot.yellow{background:#F59E0B;box-shadow:0 0 6px #F59E0B;}
+.hero-float{
+  position:absolute;
+  background:rgba(26,26,26,0.9);
+  border:1px solid var(--glass-border);
+  border-radius:12px;padding:0.875rem 1rem;
+  backdrop-filter:blur(16px);
+  display:flex;align-items:center;gap:0.75rem;
+  font-size:0.82rem;white-space:nowrap;
+  animation:floatCard 4s ease-in-out infinite;
+}
+.float1{bottom:-20px;right:-20px;animation-delay:0s;}
+.float2{top:50%;right:-40px;animation-delay:2s;}
+@keyframes floatCard{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.float-icon{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;background:var(--orange-glow);flex-shrink:0;
+}
+.float-text strong{display:block;font-weight:600;color:#fff;font-size:0.82rem;}
+.float-text span{color:var(--gray-mid);font-size:0.72rem;}
+.hero-stats{
+  display:flex;gap:2rem;margin-top:3rem;
+  padding-top:2rem;
+  border-top:1px solid var(--glass-border);
+}
+.hero-stat-num{
+  font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;
+  color:var(--orange);
+}
+.hero-stat-label{font-size:0.8rem;color:rgba(255,255,255,0.5);margin-top:0.15rem;}
+
+/* ==================== SECTION BASE ==================== */
+section{padding:100px 2rem;}
+.container{max-width:1200px;margin:0 auto;width:100%;}
+.section-eyebrow{
+  display:inline-block;
+  font-size:0.75rem;font-weight:600;
+  letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--orange);
+  margin-bottom:1rem;
+  font-family:'Syne',sans-serif;
+}
+.section-title{
+  font-size:clamp(1.8rem,4vw,3rem);font-weight:800;
+  margin-bottom:1rem;line-height:1.15;
+}
+.section-sub{
+  color:rgba(255,255,255,0.55);
+  font-size:1.05rem;max-width:560px;
+  font-weight:300;
+}
+.text-orange{color:var(--orange);}
+.text-center{text-align:center;}
+.text-center .section-sub{margin:0 auto;}
+
+/* ==================== PROBLEMÁTICA ==================== */
+.problem{background:#0F0F0F;position:relative;overflow:hidden;}
+.problem::before{
+  content:'';position:absolute;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(255,107,0,0.05) 0%,transparent 70%);
+  pointer-events:none;
+}
+.problem-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;
+  margin-top:3.5rem;
+}
+.problem-card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:14px;padding:1.75rem;
+  position:relative;overflow:hidden;
+  transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+  cursor:default;
+}
+.problem-card::before{
+  content:'';position:absolute;
+  inset:0;border-radius:14px;
+  background:linear-gradient(135deg,rgba(255,107,0,0.08) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.35s;
+}
+.problem-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(255,107,0,0.3);
+  box-shadow:0 20px 60px rgba(255,107,0,0.1);
+}
+.problem-card:hover::before{opacity:1;}
+.problem-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:1.25rem;
+}
+.problem-card h3{font-size:1rem;font-weight:700;margin-bottom:0.6rem;}
+.problem-card p{font-size:0.875rem;color:rgba(255,255,255,0.5);line-height:1.6;}
+
+/* ==================== SOLUCIÓN ==================== */
+.solution{
+  background:#111;
+  position:relative;overflow:hidden;
+}
+.solution-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.solution-list{list-style:none;display:flex;flex-direction:column;gap:1.25rem;margin-top:2.5rem;}
+.solution-list li{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1rem 1.25rem;
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:10px;
+  transition:all 0.3s;
+}
+.solution-list li:hover{border-color:rgba(255,107,0,0.3);background:rgba(255,107,0,0.05);}
+.sol-icon{
+  width:36px;height:36px;flex-shrink:0;
+  background:rgba(255,107,0,0.1);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;
+}
+.sol-text h4{font-size:0.9rem;font-weight:600;margin-bottom:0.2rem;}
+.sol-text p{font-size:0.8rem;color:rgba(255,255,255,0.45);}
+.solution-visual{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+}
+.sol-diagram{
+  width:100%;max-width:400px;
+  background:rgba(26,26,26,0.8);
+  border:1px solid var(--glass-border);
+  border-radius:20px;
+  padding:2rem;
+  position:relative;
+  overflow:hidden;
+}
+.sol-diagram::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);
+}
+.sol-center{
+  width:80px;height:80px;
+  background:linear-gradient(135deg,var(--orange),var(--orange-soft));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;margin:0 auto 1.5rem;
+  box-shadow:0 0 40px rgba(255,107,0,0.4);
+}
+.sol-nodes{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+.sol-node{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px;padding:0.75rem;
+  text-align:center;font-size:0.78rem;
+  color:rgba(255,255,255,0.7);
+  transition:all 0.3s;
+}
+.sol-node:hover{background:rgba(255,107,0,0.08);border-color:rgba(255,107,0,0.2);}
+.sol-node span{display:block;font-size:1.1rem;margin-bottom:0.25rem;}
+
+/* ==================== FEATURES ==================== */
+.features{background:#0F0F0F;}
+.features-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:1.25rem;margin-top:3.5rem;
+}
+.feat-card{
+  background:rgba(26,26,26,0.7);
+  border:1px solid var(--glass-border);
+  border-radius:14px;padding:1.5rem;
+  transition:all 0.35s cubic-bezier(0.4,0,0.2,1);
+  cursor:default;position:relative;overflow:hidden;
+}
+.feat-card::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--orange),var(--orange-soft));
+  transform:scaleX(0);transform-origin:left;
+  transition:transform 0.35s ease;
+}
+.feat-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(255,107,0,0.25);
+  background:rgba(30,30,30,0.9);
+  box-shadow:0 15px 50px rgba(0,0,0,0.3);
+}
+.feat-card:hover::after{transform:scaleX(1);}
+.feat-icon{
+  width:44px;height:44px;
+  background:rgba(255,107,0,0.1);
+  border:1px solid rgba(255,107,0,0.2);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;margin-bottom:1rem;
+}
+.feat-card h3{font-size:0.9rem;font-weight:700;margin-bottom:0.5rem;}
+.feat-card p{font-size:0.8rem;color:rgba(255,255,255,0.45);line-height:1.6;}
+
+/* ==================== ESTADÍSTICAS ==================== */
+.stats{
+  background:linear-gradient(135deg,#111 0%,#0F0F0F 100%);
+  position:relative;overflow:hidden;
+}
+.stats::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 50% 50%,rgba(255,107,0,0.07) 0%,transparent 70%);
+}
+.stats-inner{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;
+  position:relative;z-index:1;
+  margin-top:3.5rem;
+}
+.stat-item{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:16px;padding:2rem 1.5rem;
+  text-align:center;
+  transition:all 0.35s;
+  position:relative;overflow:hidden;
+}
+.stat-item::before{
+  content:'';position:absolute;
+  top:0;left:50%;transform:translateX(-50%);
+  width:60%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--orange),transparent);
+}
+.stat-item:hover{
+  transform:translateY(-5px);
+  border-color:rgba(255,107,0,0.3);
+  box-shadow:0 20px 60px rgba(255,107,0,0.08);
+}
+.stat-num{
+  font-family:'Syne',sans-serif;
+  font-size:3rem;font-weight:800;
+  color:var(--orange);
+  line-height:1;margin-bottom:0.75rem;
+  display:block;
+}
+.stat-label{font-size:0.85rem;color:rgba(255,255,255,0.55);line-height:1.5;}
+
+/* ==================== JOURNEY ==================== */
+.journey{background:#111;overflow:hidden;}
+.journey-timeline{
+  display:flex;align-items:flex-start;
+  justify-content:space-between;
+  margin-top:4rem;
+  position:relative;
+  gap:0;
+}
+.journey-timeline::before{
+  content:'';position:absolute;
+  top:28px;left:10%;right:10%;height:2px;
+  background:linear-gradient(90deg,var(--orange),var(--orange-soft),var(--orange));
+  z-index:0;
+}
+.journey-step{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  text-align:center;position:relative;z-index:1;
+  padding:0 0.5rem;
+  opacity:0;transform:translateY(20px);
+  transition:all 0.5s ease;
+}
+.journey-step.visible{opacity:1;transform:translateY(0);}
+.journey-circle{
+  width:56px;height:56px;
+  background:var(--dark);
+  border:2px solid var(--orange);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;margin-bottom:1rem;
+  box-shadow:0 0 20px rgba(255,107,0,0.3);
+  transition:all 0.3s;
+  cursor:default;
+}
+.journey-step:hover .journey-circle{
+  background:var(--orange);
+  box-shadow:0 0 40px rgba(255,107,0,0.5);
+  transform:scale(1.1);
+}
+.journey-step h4{font-size:0.85rem;font-weight:700;margin-bottom:0.3rem;}
+.journey-step p{font-size:0.75rem;color:rgba(255,255,255,0.4);}
+
+/* ==================== HERRAMIENTAS ==================== */
+.tools{background:#0F0F0F;}
+.tools-tabs{
+  display:flex;gap:0.5rem;
+  margin-top:3rem;margin-bottom:2.5rem;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:12px;
+  padding:0.4rem;
+  width:fit-content;
+}
+.tab-btn{
+  padding:0.6rem 1.25rem;
+  border-radius:8px;border:none;
+  background:transparent;color:rgba(255,255,255,0.5);
+  font-family:'Syne',sans-serif;font-weight:600;
+  font-size:0.85rem;cursor:pointer;
+  transition:all 0.25s;
+}
+.tab-btn.active{background:var(--orange);color:#fff;box-shadow:0 0 20px rgba(255,107,0,0.3);}
+.tab-btn:hover:not(.active){color:#fff;background:rgba(255,255,255,0.05);}
+.tool-panel{display:none;animation:fadeIn 0.3s ease;}
+.tool-panel.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+.tool-card{
+  background:rgba(26,26,26,0.7);
+  border:1px solid var(--glass-border);
+  border-radius:16px;padding:2.5rem;
+  max-width:700px;
+  position:relative;overflow:hidden;
+}
+.tool-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--orange),var(--orange-soft),transparent);
+}
+.tool-title{
+  font-family:'Syne',sans-serif;font-size:1.2rem;
+  font-weight:700;margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.tool-title span{font-size:1.4rem;}
+.form-group{margin-bottom:1.25rem;}
+.form-label{
+  display:block;font-size:0.8rem;
+  font-weight:600;color:rgba(255,255,255,0.6);
+  margin-bottom:0.5rem;text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+.form-control{
+  width:100%;background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border);
+  border-radius:8px;padding:0.75rem 1rem;
+  color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:0.9rem;
+  transition:all 0.2s;outline:none;
+  -webkit-appearance:none;appearance:none;
+}
+.form-control:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,107,0,0.1);}
+.form-control option{background:#1A1A1A;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.result-box{
+  margin-top:1.5rem;padding:1.25rem;
+  background:rgba(255,107,0,0.07);
+  border:1px solid rgba(255,107,0,0.2);
+  border-radius:10px;display:none;
+}
+.result-box.show{display:block;animation:fadeIn 0.3s ease;}
+.result-label{font-size:0.75rem;color:var(--orange-soft);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.25rem;}
+.result-value{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--orange);}
+.checklist{list-style:none;display:flex;flex-direction:column;gap:0.75rem;}
+.check-item{
+  display:flex;align-items:center;gap:0.875rem;
+  padding:0.875rem 1rem;
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--glass-border);
+  border-radius:8px;
+  font-size:0.875rem;
+  transition:all 0.2s;cursor:pointer;
+}
+.check-item:hover{background:rgba(255,107,0,0.05);border-color:rgba(255,107,0,0.2);}
+.check-item.checked{border-color:rgba(34,197,94,0.3);background:rgba(34,197,94,0.05);}
+.check-box{
+  width:20px;height:20px;border-radius:5px;
+  border:2px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:all 0.2s;
+  font-size:0.7rem;
+}
+.check-item.checked .check-box{background:#22C55E;border-color:#22C55E;}
+.chatbot-container{display:flex;flex-direction:column;height:360px;}
+.chat-messages{
+  flex:1;overflow-y:auto;
+  display:flex;flex-direction:column;gap:0.75rem;
+  padding:1rem 0;
+  margin-bottom:1rem;
+}
+.chat-msg{
+  max-width:80%;padding:0.75rem 1rem;
+  border-radius:12px;font-size:0.875rem;
+  line-height:1.5;
+}
+.chat-msg.bot{
+  background:rgba(255,107,0,0.1);
+  border:1px solid rgba(255,107,0,0.15);
+  border-radius:4px 12px 12px 12px;
+  align-self:flex-start;color:rgba(255,255,255,0.85);
+}
+.chat-msg.user{
+  background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:12px 4px 12px 12px;
+  align-self:flex-end;color:#fff;
+}
+.chat-input-row{display:flex;gap:0.75rem;}
+.chat-input{
+  flex:1;background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border);
+  border-radius:8px;padding:0.75rem 1rem;
+  color:#fff;font-family:'DM Sans',sans-serif;
+  font-size:0.875rem;outline:none;
+  transition:all 0.2s;
+}
+.chat-input:focus{border-color:var(--orange);}
+.chat-send{
+  background:var(--orange);color:#fff;
+  border:none;border-radius:8px;
+  padding:0 1.25rem;cursor:pointer;
+  font-size:1.1rem;
+  transition:all 0.2s;
+}
+.chat-send:hover{background:var(--orange-soft);transform:scale(1.05);}
+
+/* ==================== BENEFICIOS ==================== */
+.benefits{background:#111;}
+.benefits-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:1.25rem;margin-top:3.5rem;
+}
+.benefit-card{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:14px;padding:1.5rem;
+  transition:all 0.35s;
+}
+.benefit-card:hover{
+  border-color:rgba(255,107,0,0.3);
+  transform:translateY(-4px);
+  background:rgba(255,107,0,0.05);
+}
+.benefit-icon{font-size:1.8rem;margin-bottom:0.875rem;}
+.benefit-card h3{font-size:0.9rem;font-weight:700;margin-bottom:0.4rem;}
+.benefit-card p{font-size:0.8rem;color:rgba(255,255,255,0.45);}
+
+/* ==================== UNIVERSIDADES ==================== */
+.universities{background:#0F0F0F;}
+.uni-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3.5rem;
+}
+.uni-card{
+  background:rgba(26,26,26,0.7);
+  border:1px solid var(--glass-border);
+  border-radius:16px;padding:1.75rem;
+  display:flex;align-items:center;gap:1.25rem;
+  transition:all 0.35s;
+  cursor:default;
+}
+.uni-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(255,107,0,0.3);
+  box-shadow:0 20px 50px rgba(0,0,0,0.3);
+}
+.uni-flag{
+  width:52px;height:52px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.06);
+  flex-shrink:0;
+}
+.uni-info h3{font-size:0.95rem;font-weight:700;margin-bottom:0.2rem;}
+.uni-info p{font-size:0.8rem;color:rgba(255,255,255,0.45);}
+.uni-tag{
+  margin-top:0.5rem;
+  display:inline-block;
+  background:rgba(255,107,0,0.1);border:1px solid rgba(255,107,0,0.2);
+  color:var(--orange-soft);font-size:0.7rem;font-weight:600;
+  padding:0.15rem 0.5rem;border-radius:4px;text-transform:uppercase;
+  letter-spacing:0.05em;
+}
+
+/* ==================== DASHBOARD ==================== */
+.dashboard{
+  background:linear-gradient(135deg,#111 0%,#0F0F0F 100%);
+  position:relative;overflow:hidden;
+}
+.dashboard::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(255,107,0,0.06) 0%,transparent 70%);
+}
+.dash-frame{
+  margin-top:3.5rem;
+  background:rgba(20,20,20,0.9);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 40px 120px rgba(0,0,0,0.5);
+  position:relative;z-index:1;
+}
+.dash-topbar{
+  background:rgba(30,30,30,0.9);
+  padding:0.875rem 1.5rem;
+  display:flex;align-items:center;gap:0.75rem;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+}
+.dash-dots{display:flex;gap:6px;}
+.dash-dot{width:12px;height:12px;border-radius:50%;}
+.dash-dot:nth-child(1){background:#FF5F57;}
+.dash-dot:nth-child(2){background:#FFBD2E;}
+.dash-dot:nth-child(3){background:#28C840;}
+.dash-title{font-size:0.8rem;color:rgba(255,255,255,0.4);margin-left:0.5rem;font-family:'Syne',sans-serif;}
+.dash-content{display:grid;grid-template-columns:220px 1fr;min-height:480px;}
+.dash-sidebar{
+  background:rgba(20,20,20,0.8);
+  border-right:1px solid rgba(255,255,255,0.05);
+  padding:1.5rem 1rem;
+}
+.dash-nav-item{
+  display:flex;align-items:center;gap:0.75rem;
+  padding:0.6rem 0.75rem;
+  border-radius:8px;
+  font-size:0.82rem;color:rgba(255,255,255,0.5);
+  margin-bottom:0.25rem;
+  cursor:pointer;transition:all 0.2s;
+}
+.dash-nav-item:hover,.dash-nav-item.active{
+  background:rgba(255,107,0,0.1);
+  color:var(--orange);
+}
+.dash-nav-item span:first-child{font-size:1rem;}
+.dash-main{padding:1.5rem;}
+.dash-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1rem;}
+.dash-kpi{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:10px;padding:1rem;
+}
+.kpi-label{font-size:0.7rem;color:var(--gray-mid);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.3rem;}
+.kpi-val{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;}
+.kpi-val.green{color:#22C55E;}
+.kpi-val.orange{color:var(--orange);}
+.kpi-val.blue{color:#60A5FA;}
+.kpi-sub{font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:0.2rem;}
+.dash-table{
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.05);
+  border-radius:10px;overflow:hidden;
+}
+.dash-table-row{
+  display:grid;grid-template-columns:1fr 1fr 1fr 100px;
+  padding:0.75rem 1rem;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  font-size:0.8rem;
+  align-items:center;
+}
+.dash-table-row:last-child{border-bottom:none;}
+.dash-table-row.header{
+  color:var(--gray-mid);
+  font-size:0.7rem;text-transform:uppercase;
+  letter-spacing:0.06em;background:rgba(255,255,255,0.02);
+}
+.dash-badge{
+  display:inline-block;padding:0.2rem 0.6rem;
+  border-radius:4px;font-size:0.7rem;font-weight:600;
+}
+.badge-green{background:rgba(34,197,94,0.1);color:#22C55E;border:1px solid rgba(34,197,94,0.2);}
+.badge-orange{background:rgba(255,107,0,0.1);color:var(--orange);border:1px solid rgba(255,107,0,0.2);}
+.badge-yellow{background:rgba(245,158,11,0.1);color:#F59E0B;border:1px solid rgba(245,158,11,0.2);}
+
+/* ==================== MODELO DE NEGOCIO ==================== */
+.business{background:#111;}
+.business-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-top:3.5rem;}
+.biz-card{
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:14px;padding:1.75rem;
+  text-align:center;transition:all 0.35s;
+  position:relative;overflow:hidden;
+}
+.biz-card::before{
+  content:'';position:absolute;
+  inset:0;background:linear-gradient(135deg,rgba(255,107,0,0.07) 0%,transparent 60%);
+  opacity:0;transition:opacity 0.35s;
+}
+.biz-card:hover{transform:translateY(-5px);border-color:rgba(255,107,0,0.3);}
+.biz-card:hover::before{opacity:1;}
+.biz-icon{font-size:2rem;margin-bottom:1rem;}
+.biz-card h3{font-size:1rem;font-weight:700;margin-bottom:0.5rem;}
+.biz-card p{font-size:0.8rem;color:rgba(255,255,255,0.45);}
+
+/* ==================== CTA ==================== */
+.cta-section{
+  background:#0F0F0F;
+  position:relative;overflow:hidden;
+}
+.cta-inner{
+  text-align:center;
+  background:linear-gradient(135deg,rgba(26,26,26,0.9) 0%,rgba(20,20,20,0.9) 100%);
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+  padding:5rem 3rem;
+  position:relative;overflow:hidden;
+}
+.cta-inner::before{
+  content:'';position:absolute;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(255,107,0,0.1) 0%,transparent 70%);
+}
+.cta-inner h2{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:1rem;position:relative;z-index:1;}
+.cta-inner p{font-size:1.05rem;color:rgba(255,255,255,0.55);margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto;position:relative;z-index:1;}
+.cta-btns{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;position:relative;z-index:1;}
+
+/* ==================== FOOTER ==================== */
+footer{
+  background:#0A0A0A;
+  border-top:1px solid var(--glass-border);
+  padding:4rem 2rem 2rem;
+}
+.footer-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;
+  padding-bottom:3rem;
+  border-bottom:1px solid rgba(255,255,255,0.05);
+}
+.footer-brand p{font-size:0.875rem;color:rgba(255,255,255,0.4);margin-top:1rem;line-height:1.7;max-width:260px;}
+.footer-socials{display:flex;gap:0.75rem;margin-top:1.5rem;}
+.social-btn{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--glass);border:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.9rem;cursor:pointer;
+  transition:all 0.2s;
+}
+.social-btn:hover{background:rgba(255,107,0,0.1);border-color:rgba(255,107,0,0.3);}
+.footer-col h4{
+  font-family:'Syne',sans-serif;font-size:0.85rem;
+  font-weight:700;margin-bottom:1.25rem;
+  color:rgba(255,255,255,0.7);text-transform:uppercase;
+  letter-spacing:0.08em;
+}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.footer-col ul li a{font-size:0.85rem;color:rgba(255,255,255,0.4);transition:color 0.2s;}
+.footer-col ul li a:hover{color:var(--orange);}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:2rem;
+  font-size:0.8rem;color:rgba(255,255,255,0.25);
+}
+
+/* ==================== SCROLL ANIMATIONS ==================== */
+.reveal{opacity:0;transform:translateY(30px);transition:all 0.7s cubic-bezier(0.4,0,0.2,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:0.1s;}
+.reveal-delay-2{transition-delay:0.2s;}
+.reveal-delay-3{transition-delay:0.3s;}
+.reveal-delay-4{transition-delay:0.4s;}
+.reveal-delay-5{transition-delay:0.5s;}
+
+/* ==================== RESPONSIVE ==================== */
+@media(max-width:1024px){
+  .features-grid{grid-template-columns:repeat(3,1fr);}
+  .benefits-grid{grid-template-columns:repeat(2,1fr);}
+  .business-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .hero-inner{grid-template-columns:1fr;gap:3rem;}
+  .hero-visual{display:none;}
+  .solution-inner{grid-template-columns:1fr;}
+  .footer-inner{grid-template-columns:1fr 1fr;}
+  .dash-content{grid-template-columns:180px 1fr;}
+}
+@media(max-width:768px){
+  nav{padding:0 1.25rem;}
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .problem-grid{grid-template-columns:1fr 1fr;}
+  .uni-grid{grid-template-columns:1fr 1fr;}
+  .benefits-grid{grid-template-columns:1fr 1fr;}
+  .business-grid{grid-template-columns:1fr 1fr;}
+  .journey-timeline{flex-direction:column;align-items:flex-start;gap:1.5rem;}
+  .journey-timeline::before{display:none;}
+  .journey-step{flex-direction:row;text-align:left;width:100%;}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .footer-inner{grid-template-columns:1fr 1fr;gap:2rem;}
+  .dash-content{grid-template-columns:1fr;}
+  .dash-sidebar{display:none;}
+  .dash-grid{grid-template-columns:1fr 1fr;}
+  section{padding:70px 1.25rem;}
+}
+@media(max-width:480px){
+  .features-grid{grid-template-columns:1fr;}
+  .problem-grid{grid-template-columns:1fr;}
+  .uni-grid{grid-template-columns:1fr;}
+  .benefits-grid{grid-template-columns:1fr;}
+  .business-grid{grid-template-columns:1fr;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .footer-inner{grid-template-columns:1fr;}
+  .hero-stats{flex-direction:column;gap:1rem;}
+  .form-row{grid-template-columns:1fr;}
+  .dash-grid{grid-template-columns:1fr;}
+  .cta-inner{padding:3rem 1.5rem;}
+  .tools-tabs{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="logo-dot"></div>
+    Global<span>UNIFRANZ</span>
+  </a>
+  <div class="nav-links">
+    <a href="#inicio">Inicio</a>
+    <a href="#programas">Programas</a>
+    <a href="#universidades">Universidades</a>
+    <a href="#herramientas">Herramientas</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#herramientas" class="nav-cta">Explorar</a>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio" onclick="toggleMenu()">Inicio</a>
+  <a href="#programas" onclick="toggleMenu()">Programas</a>
+  <a href="#universidades" onclick="toggleMenu()">Universidades</a>
+  <a href="#herramientas" onclick="toggleMenu()">Herramientas</a>
+  <a href="#contacto" onclick="toggleMenu()">Contacto</a>
+  <a href="#herramientas" onclick="toggleMenu()" class="nav-cta" style="width:fit-content;">Explorar</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="orb1 hero-orb"></div>
+  <div class="orb2 hero-orb"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">🌍 Plataforma de Internacionalización UNIFRANZ</div>
+      <h1>Tu puerta hacia oportunidades académicas <em>internacionales</em></h1>
+      <p class="hero-sub">Descubre programas de intercambio, universidades asociadas, requisitos y herramientas inteligentes para planificar tu experiencia internacional.</p>
+      <div class="hero-btns">
+        <a href="#programas" class="btn-primary">🚀 Explorar Programas</a>
+        <a href="#universidades" class="btn-secondary">🌐 Ver Universidades</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-num">+50</div>
+          <div class="hero-stat-label">Universidades aliadas</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">+20</div>
+          <div class="hero-stat-label">Países destino</div>
+        </div>
+        <div>
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">Centralizado</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card-main">
+        <div class="dashboard-preview">
+          <div class="dp-card">
+            <div class="dp-label">Convocatorias</div>
+            <div class="dp-value">12</div>
+            <div class="dp-sub">Abiertas ahora</div>
+            <div class="dp-bar"><div class="dp-fill" style="--w:80%"></div></div>
+          </div>
+          <div class="dp-card">
+            <div class="dp-label">Mi progreso</div>
+            <div class="dp-value">65%</div>
+            <div class="dp-sub">Requisitos OK</div>
+            <div class="dp-bar"><div class="dp-fill" style="--w:65%"></div></div>
+          </div>
+          <div class="dp-card">
+            <div class="dp-label">Destinos</div>
+            <div class="dp-value">8</div>
+            <div class="dp-sub">Recomendados</div>
+            <div class="dp-bar"><div class="dp-fill" style="--w:55%"></div></div>
+          </div>
+          <div class="dp-card">
+            <div class="dp-label">Alertas</div>
+            <div class="dp-value">3</div>
+            <div class="dp-sub">Pendientes</div>
+            <div class="dp-bar"><div class="dp-fill" style="--w:30%"></div></div>
+          </div>
+        </div>
+        <div class="dp-status">
+          <div class="dp-status-row"><span>España - UB</span><div style="display:flex;align-items:center;gap:6px"><div class="dp-dot green"></div><span style="font-size:0.72rem;color:rgba(255,255,255,0.4)">Abierta</span></div></div>
+          <div class="dp-status-row"><span>México - UNAM</span><div style="display:flex;align-items:center;gap:6px"><div class="dp-dot orange"></div><span style="font-size:0.72rem;color:rgba(255,255,255,0.4)">Próxima</span></div></div>
+          <div class="dp-status-row"><span>Argentina - UBA</span><div style="display:flex;align-items:center;gap:6px"><div class="dp-dot yellow"></div><span style="font-size:0.72rem;color:rgba(255,255,255,0.4)">Revisión</span></div></div>
+        </div>
+      </div>
+      <div class="hero-float float1">
+        <div class="float-icon">✈️</div>
+        <div class="float-text"><strong>Próximo vuelo</strong><span>Madrid — 45 días</span></div>
+      </div>
+      <div class="hero-float float2">
+        <div class="float-icon">🎓</div>
+        <div class="float-text"><strong>Beca disponible</strong><span>$2,400 USD</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMÁTICA -->
+<section class="problem" id="programas">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">Diagnóstico</span>
+      <h2 class="section-title">Problemas que <span class="text-orange">detectamos</span></h2>
+      <p class="section-sub">La información sobre movilidad estudiantil está dispersa, generando confusión y pérdida de oportunidades valiosas.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon">📡</div>
+        <h3>Información dispersa</h3>
+        <p>Los datos sobre intercambios están repartidos entre redes sociales, correos y oficinas sin un punto central de acceso.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon">🧭</div>
+        <h3>Falta de orientación</h3>
+        <p>Los estudiantes no tienen guía clara sobre los pasos a seguir para participar en un programa de intercambio.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon">📋</div>
+        <h3>Requisitos poco claros</h3>
+        <p>Los criterios académicos y documentales varían entre programas y no están consolidados en un solo lugar.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-1">
+        <div class="problem-icon">💸</div>
+        <h3>Desconocimiento de costos</h3>
+        <p>No existe información consolidada sobre los costos reales de alojamiento, transporte y manutención en el extranjero.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-2">
+        <div class="problem-icon">📝</div>
+        <h3>Dificultad para postular</h3>
+        <p>El proceso de postulación es complejo, con formularios y documentos que los estudiantes desconocen con anticipación.</p>
+      </div>
+      <div class="problem-card reveal reveal-delay-3">
+        <div class="problem-icon">🤝</div>
+        <h3>Falta de acompañamiento</h3>
+        <p>Una vez iniciado el proceso, los estudiantes carecen de seguimiento y soporte institucional continuo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUCIÓN -->
+<section class="solution">
+  <div class="container">
+    <div class="solution-inner">
+      <div>
+        <div class="reveal">
+          <span class="section-eyebrow">Nuestra propuesta</span>
+          <h2 class="section-title">La solución que <span class="text-orange">centraliza todo</span></h2>
+          <p class="section-sub">GlobalUNIFRANZ reúne en un solo lugar toda la información, herramientas y soporte necesarios para tu experiencia internacional.</p>
+        </div>
+        <ul class="solution-list">
+          <li class="reveal reveal-delay-1">
+            <div class="sol-icon">📚</div>
+            <div class="sol-text"><h4>Información centralizada</h4><p>Todo sobre programas, universidades y requisitos en un solo portal.</p></div>
+          </li>
+          <li class="reveal reveal-delay-2">
+            <div class="sol-icon">🧭</div>
+            <div class="sol-text"><h4>Orientación paso a paso</h4><p>Guías claras y personalizadas para cada etapa del proceso.</p></div>
+          </li>
+          <li class="reveal reveal-delay-3">
+            <div class="sol-icon">🛠️</div>
+            <div class="sol-text"><h4>Herramientas inteligentes</h4><p>Calculadora de costos, recomendador de destinos y test de elegibilidad.</p></div>
+          </li>
+          <li class="reveal reveal-delay-4">
+            <div class="sol-icon">📊</div>
+            <div class="sol-text"><h4>Seguimiento activo</h4><p>Dashboard personal para monitorear el estado de tu postulación.</p></div>
+          </li>
+          <li class="reveal reveal-delay-5">
+            <div class="sol-icon">💬</div>
+            <div class="sol-text"><h4>Soporte permanente</h4><p>Chatbot con IA y equipo de internacionalización disponibles 24/7.</p></div>
+          </li>
+        </ul>
+      </div>
+      <div class="solution-visual reveal">
+        <div class="sol-diagram">
+          <div class="sol-center">🌍</div>
+          <div class="sol-nodes">
+            <div class="sol-node"><span>📋</span>Programas</div>
+            <div class="sol-node"><span>🏛️</span>Universidades</div>
+            <div class="sol-node"><span>💰</span>Costos</div>
+            <div class="sol-node"><span>📄</span>Documentos</div>
+            <div class="sol-node"><span>🗺️</span>Destinos</div>
+            <div class="sol-node"><span>🤖</span>IA Soporte</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONALIDADES -->
+<section class="features" id="programas">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">Funcionalidades</span>
+      <h2 class="section-title">Todo lo que <span class="text-orange">necesitas</span></h2>
+      <p class="section-sub text-center">Herramientas diseñadas para acompañarte desde el descubrimiento hasta tu llegada al extranjero.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">🔍</div>
+        <h3>Consulta de Programas</h3>
+        <p>Explora todos los programas de intercambio disponibles con filtros avanzados por carrera, destino y duración.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon">🏛️</div>
+        <h3>Universidades Asociadas</h3>
+        <p>Directorio completo de universidades aliadas con perfiles detallados, rankings y convenios vigentes.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">🗺️</div>
+        <h3>Destinos Internacionales</h3>
+        <p>Explora destinos por continente, cultura, idioma y costo de vida para tomar la mejor decisión.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-4">
+        <div class="feat-icon">📋</div>
+        <h3>Requisitos Académicos</h3>
+        <p>Consulta los requisitos de promedio, idioma y cursos previos necesarios para cada programa disponible.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">📁</div>
+        <h3>Documentación</h3>
+        <p>Lista completa de documentos requeridos con guías de obtención y plantillas descargables.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon">💰</div>
+        <h3>Información de Costos</h3>
+        <p>Datos actualizados sobre costos de vida, alojamiento y manutención por ciudad y país.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">🧮</div>
+        <h3>Calculadora de Costos</h3>
+        <p>Estima el presupuesto total de tu intercambio según país, duración y estilo de vida.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-4">
+        <div class="feat-icon">⭐</div>
+        <h3>Recomendador IA</h3>
+        <p>Sistema inteligente que sugiere los mejores destinos según tu carrera, idioma y presupuesto.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-icon">✅</div>
+        <h3>Test de Elegibilidad</h3>
+        <p>Verifica si cumples los requisitos para postular a los programas de tu interés en minutos.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-icon">📊</div>
+        <h3>Seguimiento de Postulación</h3>
+        <p>Dashboard personalizado para monitorear el estado de tu aplicación en tiempo real.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-3">
+        <div class="feat-icon">🔔</div>
+        <h3>Alertas y Notificaciones</h3>
+        <p>Recibe avisos automáticos sobre convocatorias abiertas, fechas límite y documentos pendientes.</p>
+      </div>
+      <div class="feat-card reveal reveal-delay-4">
+        <div class="feat-icon">🤖</div>
+        <h3>Chatbot con IA</h3>
+        <p>Asistente inteligente disponible 24/7 para resolver dudas y guiarte en el proceso de postulación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTADÍSTICAS -->
+<section class="stats">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">Evidencia del estudio</span>
+      <h2 class="section-title">Los datos <span class="text-orange">hablan solos</span></h2>
+      <p class="section-sub">Resultados de la investigación realizada con estudiantes UNIFRANZ sobre sus necesidades de internacionalización.</p>
+    </div>
+    <div class="stats-inner">
+      <div class="stat-item reveal reveal-delay-1">
+        <span class="stat-num" data-target="100" data-suffix="%">0%</span>
+        <div class="stat-label">Necesitan una plataforma centralizada de información sobre intercambios</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <span class="stat-num" data-target="90.9" data-suffix="%" data-decimal="1">0%</span>
+        <div class="stat-label">Tuvieron dificultades para encontrar información sobre intercambios</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <span class="stat-num" data-target="81.8" data-suffix="%" data-decimal="1">0%</span>
+        <div class="stat-label">Consideran que la plataforma sería útil o muy útil para su proceso</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-4">
+        <span class="stat-num" data-target="72.7" data-suffix="%" data-decimal="1">0%</span>
+        <div class="stat-label">Se consideran poco informados sobre las oportunidades de intercambio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUSTOMER JOURNEY -->
+<section class="journey">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">Tu recorrido</span>
+      <h2 class="section-title">Del descubrimiento al <span class="text-orange">intercambio</span></h2>
+      <p class="section-sub">Te acompañamos en cada etapa de tu camino hacia la experiencia internacional.</p>
+    </div>
+    <div class="journey-timeline">
+      <div class="journey-step">
+        <div class="journey-circle">🔍</div>
+        <div>
+          <h4>Descubre</h4>
+          <p>Explora programas disponibles</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-circle">📚</div>
+        <div>
+          <h4>Investiga</h4>
+          <p>Consulta requisitos y costos</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-circle">⚖️</div>
+        <div>
+          <h4>Evalúa</h4>
+          <p>Compara destinos con IA</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-circle">📝</div>
+        <div>
+          <h4>Postula</h4>
+          <p>Completa tu aplicación</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-circle">📊</div>
+        <div>
+          <h4>Seguimiento</h4>
+          <p>Monitorea tu estado</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <div class="journey-circle">✈️</div>
+        <div>
+          <h4>¡Intercambio!</h4>
+          <p>Vive la experiencia</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HERRAMIENTAS INTERACTIVAS -->
+<section class="tools" id="herramientas">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">Herramientas</span>
+      <h2 class="section-title">Prueba nuestras <span class="text-orange">herramientas</span></h2>
+      <p class="section-sub">Recursos interactivos para planificar tu intercambio de forma inteligente y precisa.</p>
+    </div>
+    <div class="tools-tabs reveal">
+      <button class="tab-btn active" onclick="openTab('calc')">🧮 Calculadora</button>
+      <button class="tab-btn" onclick="openTab('rec')">⭐ Recomendador</button>
+      <button class="tab-btn" onclick="openTab('test')">✅ Elegibilidad</button>
+      <button class="tab-btn" onclick="openTab('chat')">🤖 Chatbot IA</button>
+    </div>
+
+    <!-- CALCULADORA -->
+    <div class="tool-panel active" id="panel-calc">
+      <div class="tool-card">
+        <div class="tool-title"><span>🧮</span> Calculadora de Costos</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">País destino</label>
+            <select class="form-control" id="calc-pais">
+              <option value="">Seleccionar país</option>
+              <option value="es">🇪🇸 España</option>
+              <option value="mx">🇲🇽 México</option>
+              <option value="ar">🇦🇷 Argentina</option>
+              <option value="br">🇧🇷 Brasil</option>
+              <option value="cl">🇨🇱 Chile</option>
+              <option value="co">🇨🇴 Colombia</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Duración (meses)</label>
+            <select class="form-control" id="calc-duracion">
+              <option value="3">3 meses</option>
+              <option value="6" selected>6 meses</option>
+              <option value="12">12 meses</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Tipo de alojamiento</label>
+            <select class="form-control" id="calc-aloj">
+              <option value="res">Residencia universitaria</option>
+              <option value="comp">Piso compartido</option>
+              <option value="ind">Apartamento individual</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Estilo de alimentación</label>
+            <select class="form-control" id="calc-alim">
+              <option value="eco">Económico</option>
+              <option value="mod">Moderado</option>
+              <option value="pre">Premium</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="calcularCosto()" style="margin-top:0.5rem;">Calcular presupuesto</button>
+        <div class="result-box" id="calc-result">
+          <div class="result-label">Costo estimado total</div>
+          <div class="result-value" id="calc-value">$0 USD</div>
+          <div style="font-size:0.8rem;color:rgba(255,255,255,0.4);margin-top:0.5rem;" id="calc-breakdown"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RECOMENDADOR -->
+    <div class="tool-panel" id="panel-rec">
+      <div class="tool-card">
+        <div class="tool-title"><span>⭐</span> Recomendador de Destinos</div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Tu carrera</label>
+            <select class="form-control" id="rec-carrera">
+              <option value="">Seleccionar carrera</option>
+              <option value="ing">Ingeniería / Tecnología</option>
+              <option value="neg">Negocios / Administración</option>
+              <option value="dch">Derecho</option>
+              <option value="med">Medicina / Salud</option>
+              <option value="dis">Diseño / Arte</option>
+              <option value="com">Comunicación</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Idioma preferido</label>
+            <select class="form-control" id="rec-idioma">
+              <option value="es">Español</option>
+              <option value="en">Inglés</option>
+              <option value="pt">Portugués</option>
+              <option value="fr">Francés</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Presupuesto mensual (USD)</label>
+          <select class="form-control" id="rec-presupuesto">
+            <option value="low">$300 – $500 (bajo)</option>
+            <option value="mid">$500 – $900 (medio)</option>
+            <option value="high">$900+ (alto)</option>
+          </select>
+        </div>
+        <button class="btn-primary" onclick="recomendar()">Ver recomendaciones</button>
+        <div class="result-box" id="rec-result">
+          <div class="result-label">Destinos recomendados para ti</div>
+          <div id="rec-list" style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEST ELEGIBILIDAD -->
+    <div class="tool-panel" id="panel-test">
+      <div class="tool-card">
+        <div class="tool-title"><span>✅</span> Test de Elegibilidad</div>
+        <p style="font-size:0.875rem;color:rgba(255,255,255,0.5);margin-bottom:1.25rem;">Marca los requisitos que ya cumples para conocer tu nivel de preparación.</p>
+        <ul class="checklist" id="checklist">
+          <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Promedio académico mínimo de 70/100</span></li>
+          <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Haber cursado al menos 50% de la carrera</span></li>
+          <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>No tener materias reprobadas pendientes</span></li>
+          <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Conocimiento básico del idioma del destino</span></li>
+          <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Pasaporte vigente (mínimo 1 año)</span></li>
+          <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Carta de recomendación de docente</span></li>
+          <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Solvencia económica documentada</span></li>
+          <li class="check-item" onclick="toggleCheck(this)"><div class="check-box"></div><span>Seguro médico internacional</span></li>
+        </ul>
+        <div class="result-box show" id="test-result" style="margin-top:1.25rem;">
+          <div class="result-label">Tu nivel de preparación</div>
+          <div class="result-value" id="test-pct" style="font-size:1.4rem;">0 / 8 requisitos</div>
+          <div style="margin-top:0.5rem;height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;">
+            <div id="test-bar" style="height:100%;background:linear-gradient(90deg,var(--orange),var(--orange-soft));width:0%;transition:width 0.4s ease;border-radius:3px;"></div>
+          </div>
+          <div style="font-size:0.78rem;color:rgba(255,255,255,0.4);margin-top:0.4rem;" id="test-msg">Marca los requisitos que cumples.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHATBOT -->
+    <div class="tool-panel" id="panel-chat">
+      <div class="tool-card">
+        <div class="tool-title"><span>🤖</span> Asistente IA GlobalUNIFRANZ</div>
+        <div class="chatbot-container">
+          <div class="chat-messages" id="chatMessages">
+            <div class="chat-msg bot">¡Hola! 👋 Soy el asistente de GlobalUNIFRANZ. ¿En qué puedo ayudarte hoy? Puedo orientarte sobre programas de intercambio, requisitos, costos y más.</div>
+            <div class="chat-msg bot">💡 Algunos temas frecuentes:<br>• Requisitos para postular<br>• Mejores destinos para mi carrera<br>• ¿Cuánto cuesta estudiar en España?<br>• Documentos necesarios</div>
+          </div>
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Escribe tu pregunta..." onkeypress="if(event.key==='Enter')sendChat()">
+            <button class="chat-send" onclick="sendChat()">➤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFICIOS -->
+<section class="benefits">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">Beneficios</span>
+      <h2 class="section-title">Por qué elegir <span class="text-orange">GlobalUNIFRANZ</span></h2>
+      <p class="section-sub">Una plataforma diseñada para eliminar fricciones y maximizar tus posibilidades de éxito internacional.</p>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon">📡</div>
+        <h3>Información centralizada</h3>
+        <p>Todo lo que necesitas en un solo lugar, sin buscar en múltiples fuentes.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon">⚡</div>
+        <h3>Ahorro de tiempo</h3>
+        <p>Reduce semanas de búsqueda a minutos con filtros y herramientas inteligentes.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-icon">🎯</div>
+        <h3>Mayor claridad</h3>
+        <p>Requisitos, costos y procesos explicados de forma simple y directa.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-icon">📅</div>
+        <h3>Mejor planificación</h3>
+        <p>Herramientas para organizar tu timeline y prepararte con anticipación.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon">🛡️</div>
+        <h3>Menos errores</h3>
+        <p>Evita rechazos por documentos faltantes o plazos perdidos con alertas automáticas.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon">🎓</div>
+        <h3>Mayor autonomía</h3>
+        <p>Accede a la información cuando la necesites, sin depender de terceros.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-icon">📊</div>
+        <h3>Seguimiento organizado</h3>
+        <p>Dashboard personal para saber exactamente en qué etapa estás.</p>
+      </div>
+      <div class="benefit-card reveal reveal-delay-4">
+        <div class="benefit-icon">💬</div>
+        <h3>Soporte permanente</h3>
+        <p>Chatbot IA y equipo disponible 24/7 para resolver cualquier duda.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNIVERSIDADES -->
+<section class="universities" id="universidades">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">Destinos</span>
+      <h2 class="section-title">Universidades <span class="text-orange">destacadas</span></h2>
+      <p class="section-sub">Explora las instituciones de excelencia que forman parte de la red de convenios académicos internacionales.</p>
+    </div>
+    <div class="uni-grid">
+      <div class="uni-card reveal reveal-delay-1">
+        <div class="uni-flag">🇪🇸</div>
+        <div class="uni-info">
+          <h3>Universidad de Barcelona</h3>
+          <p>España · Barcelona</p>
+          <span class="uni-tag">Convenio activo</span>
+        </div>
+      </div>
+      <div class="uni-card reveal reveal-delay-2">
+        <div class="uni-flag">🇲🇽</div>
+        <div class="uni-info">
+          <h3>UNAM</h3>
+          <p>México · Ciudad de México</p>
+          <span class="uni-tag">Convocatoria abierta</span>
+        </div>
+      </div>
+      <div class="uni-card reveal reveal-delay-3">
+        <div class="uni-flag">🇦🇷</div>
+        <div class="uni-info">
+          <h3>Universidad de Buenos Aires</h3>
+          <p>Argentina · Buenos Aires</p>
+          <span class="uni-tag">Convenio activo</span>
+        </div>
+      </div>
+      <div class="uni-card reveal reveal-delay-1">
+        <div class="uni-flag">🇧🇷</div>
+        <div class="uni-info">
+          <h3>USP — Universidade de São Paulo</h3>
+          <p>Brasil · São Paulo</p>
+          <span class="uni-tag">Próxima apertura</span>
+        </div>
+      </div>
+      <div class="uni-card reveal reveal-delay-2">
+        <div class="uni-flag">🇨🇱</div>
+        <div class="uni-info">
+          <h3>Universidad de Chile</h3>
+          <p>Chile · Santiago</p>
+          <span class="uni-tag">Convenio activo</span>
+        </div>
+      </div>
+      <div class="uni-card reveal reveal-delay-3">
+        <div class="uni-flag">🇨🇴</div>
+        <div class="uni-info">
+          <h3>Universidad de los Andes</h3>
+          <p>Colombia · Bogotá</p>
+          <span class="uni-tag">Convocatoria abierta</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section class="dashboard">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">Dashboard</span>
+      <h2 class="section-title">Tu panel de <span class="text-orange">control personal</span></h2>
+      <p class="section-sub">Visualiza y gestiona todo tu proceso de intercambio desde un sistema intuitivo y en tiempo real.</p>
+    </div>
+    <div class="dash-frame reveal">
+      <div class="dash-topbar">
+        <div class="dash-dots">
+          <div class="dash-dot"></div><div class="dash-dot"></div><div class="dash-dot"></div>
+        </div>
+        <div class="dash-title">GlobalUNIFRANZ — Dashboard Personal</div>
+      </div>
+      <div class="dash-content">
+        <div class="dash-sidebar">
+          <div class="dash-nav-item active"><span>🏠</span><span>Inicio</span></div>
+          <div class="dash-nav-item"><span>📋</span><span>Programas</span></div>
+          <div class="dash-nav-item"><span>📊</span><span>Mi postulación</span></div>
+          <div class="dash-nav-item"><span>📁</span><span>Documentos</span></div>
+          <div class="dash-nav-item"><span>🗺️</span><span>Destinos</span></div>
+          <div class="dash-nav-item"><span>🔔</span><span>Alertas <span style="background:var(--orange);color:#fff;font-size:0.65rem;padding:1px 5px;border-radius:10px;margin-left:4px;">3</span></span></div>
+          <div class="dash-nav-item"><span>💬</span><span>Soporte</span></div>
+        </div>
+        <div class="dash-main">
+          <div class="dash-grid">
+            <div class="dash-kpi">
+              <div class="kpi-label">Estado postulación</div>
+              <div class="kpi-val orange">En revisión</div>
+              <div class="kpi-sub">Última actualización hace 2 días</div>
+            </div>
+            <div class="dash-kpi">
+              <div class="kpi-label">Requisitos completados</div>
+              <div class="kpi-val green">5 / 8</div>
+              <div class="kpi-sub">3 documentos pendientes</div>
+            </div>
+            <div class="dash-kpi">
+              <div class="kpi-label">Convocatorias abiertas</div>
+              <div class="kpi-val blue">12</div>
+              <div class="kpi-sub">4 aplican a tu perfil</div>
+            </div>
+          </div>
+          <div class="dash-table">
+            <div class="dash-table-row header">
+              <span>Universidad</span><span>País</span><span>Cierre</span><span>Estado</span>
+            </div>
+            <div class="dash-table-row">
+              <span>Univ. de Barcelona</span><span>🇪🇸 España</span><span>15 Jul</span>
+              <span><div class="dash-badge badge-green">Abierta</div></span>
+            </div>
+            <div class="dash-table-row">
+              <span>UNAM</span><span>🇲🇽 México</span><span>30 Jul</span>
+              <span><div class="dash-badge badge-orange">Aplicando</div></span>
+            </div>
+            <div class="dash-table-row">
+              <span>UBA</span><span>🇦🇷 Argentina</span><span>20 Ago</span>
+              <span><div class="dash-badge badge-yellow">Revisión</div></span>
+            </div>
+            <div class="dash-table-row">
+              <span>U. de Chile</span><span>🇨🇱 Chile</span><span>10 Sep</span>
+              <span><div class="dash-badge badge-green">Abierta</div></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELO DE NEGOCIO -->
+<section class="business">
+  <div class="container">
+    <div class="reveal text-center">
+      <span class="section-eyebrow">Modelo de negocio</span>
+      <h2 class="section-title">Sostenibilidad e <span class="text-orange">impacto</span></h2>
+      <p class="section-sub">Una propuesta de valor que beneficia tanto a estudiantes como a instituciones educativas internacionales.</p>
+    </div>
+    <div class="business-grid">
+      <div class="biz-card reveal reveal-delay-1">
+        <div class="biz-icon">🏛️</div>
+        <h3>Licencia Institucional</h3>
+        <p>UNIFRANZ adquiere una licencia anual que garantiza acceso completo a la plataforma para todos sus estudiantes.</p>
+      </div>
+      <div class="biz-card reveal reveal-delay-2">
+        <div class="biz-icon">🤝</div>
+        <h3>Convenios Académicos</h3>
+        <p>Alianzas formales con universidades extranjeras que amplían la red de destinos disponibles para estudiantes.</p>
+      </div>
+      <div class="biz-card reveal reveal-delay-3">
+        <div class="biz-icon">📢</div>
+        <h3>Publicidad Institucional</h3>
+        <p>Universidades internacionales pagan por visibilidad destacada dentro de la plataforma ante estudiantes potenciales.</p>
+      </div>
+      <div class="biz-card reveal reveal-delay-4">
+        <div class="biz-icon">🌐</div>
+        <h3>Alianzas Internacionales</h3>
+        <p>Colaboraciones con embajadas, programas Erasmus y organizaciones de movilidad académica global.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="contacto">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2>Comienza hoy tu <span class="text-orange">experiencia internacional</span></h2>
+      <p>Explora oportunidades globales y prepárate para estudiar en el extranjero con GlobalUNIFRANZ.</p>
+      <div class="cta-btns">
+        <a href="#herramientas" class="btn-primary">🚀 Explorar oportunidades</a>
+        <a href="mailto:internacionalizacion@unifranz.edu.bo" class="btn-secondary">✉️ Contactar internacionalización</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:1.2rem;">
+        <div class="logo-dot"></div>
+        Global<span style="color:var(--orange);">UNIFRANZ</span>
+      </div>
+      <p>Plataforma digital para la internacionalización académica de estudiantes de la Universidad Franz Tamayo.</p>
+      <div class="footer-socials">
+        <div class="social-btn" title="Facebook">f</div>
+        <div class="social-btn" title="Instagram">📷</div>
+        <div class="social-btn" title="LinkedIn">in</div>
+        <div class="social-btn" title="Twitter/X">𝕏</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Plataforma</h4>
+      <ul>
+        <li><a href="#programas">Programas</a></li>
+        <li><a href="#universidades">Universidades</a></li>
+        <li><a href="#herramientas">Herramientas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Herramientas</h4>
+      <ul>
+        <li><a href="#herramientas">Calculadora</a></li>
+        <li><a href="#herramientas">Recomendador</a></li>
+        <li><a href="#herramientas">Test elegibilidad</a></li>
+        <li><a href="#herramientas">Chatbot IA</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="mailto:internacionalizacion@unifranz.edu.bo">📧 internacionalizacion@unifranz.edu.bo</a></li>
+        <li><a href="#">📍 La Paz, Bolivia</a></li>
+        <li><a href="#">📞 +591 2 2000 000</a></li>
+        <li><a href="#">🌐 unifranz.edu.bo</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 GlobalUNIFRANZ · Universidad Franz Tamayo. Todos los derechos reservados.</span>
+    <span>Desarrollado para UNIFRANZ Bolivia 🇧🇴</span>
+  </div>
+</footer>
+
+<script>
+// ============================================================
+// NAVBAR SCROLL
+// ============================================================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ============================================================
+// HAMBURGER MENU
+// ============================================================
+function toggleMenu() {
+  const menu = document.getElementById('mobileMenu');
+  menu.classList.toggle('open');
+}
+
+// ============================================================
+// SCROLL REVEAL
+// ============================================================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// Journey steps
+const journeyObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      document.querySelectorAll('.journey-step').forEach((step, i) => {
+        setTimeout(() => step.classList.add('visible'), i * 150);
+      });
+    }
+  });
+}, { threshold: 0.2 });
+const jt = document.querySelector('.journey-timeline');
+if (jt) journeyObserver.observe(jt);
+
+// ============================================================
+// ANIMATED COUNTERS
+// ============================================================
+function animateCounter(el) {
+  const target = parseFloat(el.dataset.target);
+  const suffix = el.dataset.suffix || '';
+  const decimal = parseInt(el.dataset.decimal) || 0;
+  const duration = 2000;
+  const start = performance.now();
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = target * eased;
+    el.textContent = current.toFixed(decimal) + suffix;
+    if (progress < 1) requestAnimationFrame(update);
+    else el.textContent = target.toFixed(decimal) + suffix;
+  }
+  requestAnimationFrame(update);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !e.target.dataset.animated) {
+      e.target.dataset.animated = '1';
+      animateCounter(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-target]').forEach(el => counterObserver.observe(el));
+
+// ============================================================
+// TABS
+// ============================================================
+function openTab(id) {
+  document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ============================================================
+// CALCULADORA
+// ============================================================
+const costoBase = {
+  es:{res:500,comp:400,ind:700},
+  mx:{res:250,comp:200,ind:350},
+  ar:{res:180,comp:150,ind:280},
+  br:{res:320,comp:260,ind:450},
+  cl:{res:350,comp:280,ind:500},
+  co:{res:200,comp:170,ind:300}
+};
+const alimentacion = {eco:150, mod:300, pre:500};
+const transporteMensual = {es:80, mx:50, ar:30, br:60, cl:70, co:40};
+
+function calcularCosto() {
+  const pais = document.getElementById('calc-pais').value;
+  const dur = parseInt(document.getElementById('calc-duracion').value);
+  const aloj = document.getElementById('calc-aloj').value;
+  const alim = document.getElementById('calc-alim').value;
+  if (!pais) { alert('Por favor selecciona un país destino.'); return; }
+  const alojMensual = costoBase[pais][aloj] || 300;
+  const alimMensual = alimentacion[alim] || 300;
+  const transMensual = transporteMensual[pais] || 60;
+  const mensual = alojMensual + alimMensual + transMensual;
+  const total = mensual * dur;
+  const result = document.getElementById('calc-result');
+  document.getElementById('calc-value').textContent = '$' + total.toLocaleString() + ' USD';
+  document.getElementById('calc-breakdown').innerHTML = 
+    `Alojamiento: $${alojMensual}/mes &nbsp;·&nbsp; Alimentación: $${alimMensual}/mes &nbsp;·&nbsp; Transporte: $${transMensual}/mes<br>Total mensual estimado: <strong>$${mensual}/mes</strong> × ${dur} meses`;
+  result.classList.add('show');
+}
+
+// ============================================================
+// RECOMENDADOR
+// ============================================================
+const destinos = {
+  ing: { es: ['🇪🇸 España – Barcelona (Politécnica)', '🇲🇽 México – UNAM (Ingeniería)', '🇧🇷 Brasil – USP (Tecnología)'], en: ['🇪🇸 España – Madrid (Carlos III)', '🇦🇷 Argentina – UBA (Exactas)'], pt: ['🇧🇷 Brasil – UNICAMP', '🇧🇷 Brasil – USP'] },
+  neg: { es: ['🇪🇸 España – ESADE', '🇨🇴 Colombia – Uniandes', '🇨🇱 Chile – UC Negocios'], en: ['🇪🇸 España – IE Business School'], pt: ['🇧🇷 Brasil – FGV'] },
+  dch: { es: ['🇦🇷 Argentina – UBA (Derecho)', '🇪🇸 España – Complutense', '🇲🇽 México – UNAM (Derecho)'] },
+  med: { es: ['🇪🇸 España – Salamanca (Medicina)', '🇦🇷 Argentina – UBA (Medicina)'], pt: ['🇧🇷 Brasil – USP (Medicina)'] },
+  dis: { es: ['🇪🇸 España – ELISAVA Barcelona', '🇨🇴 Colombia – Uniandes Diseño'], en: ['🇪🇸 España – ESDi'] },
+  com: { es: ['🇪🇸 España – Complutense (Com)', '🇲🇽 México – IBERO', '🇨🇱 Chile – UDP'] }
+};
+
+function recomendar() {
+  const carrera = document.getElementById('rec-carrera').value;
+  const idioma = document.getElementById('rec-idioma').value;
+  const presupuesto = document.getElementById('rec-presupuesto').value;
+  if (!carrera) { alert('Por favor selecciona tu carrera.'); return; }
+  let lista = [];
+  if (destinos[carrera] && destinos[carrera][idioma]) lista = destinos[carrera][idioma];
+  else if (destinos[carrera]) lista = destinos[carrera]['es'] || [];
+  if (presupuesto === 'low') lista = lista.slice(0, 2);
+  const html = lista.length
+    ? lista.map(d => `<div style="padding:0.6rem 0.875rem;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:8px;font-size:0.875rem;">${d}</div>`).join('')
+    : '<div style="font-size:0.875rem;color:rgba(255,255,255,0.4);">No se encontraron destinos específicos. Contacta a internacionalización para más opciones.</div>';
+  document.getElementById('rec-list').innerHTML = html;
+  document.getElementById('rec-result').classList.add('show');
+}
+
+// ============================================================
+// CHECKLIST
+// ============================================================
+function toggleCheck(item) {
+  item.classList.toggle('checked');
+  if (item.classList.contains('checked')) item.querySelector('.check-box').textContent = '✓';
+  else item.querySelector('.check-box').textContent = '';
+  updateTestResult();
+}
+function updateTestResult() {
+  const total = document.querySelectorAll('.check-item').length;
+  const checked = document.querySelectorAll('.check-item.checked').length;
+  const pct = Math.round((checked / total) * 100);
+  document.getElementById('test-pct').textContent = checked + ' / ' + total + ' requisitos';
+  document.getElementById('test-bar').style.width = pct + '%';
+  const msgs = ['Marca los requisitos que cumples.', 'Buen comienzo. Sigue trabajando.', 'Vas progresando bien.', 'Excelente avance. Casi listo.', '¡Estás listo para postular! 🎉'];
+  document.getElementById('test-msg').textContent = msgs[Math.floor(pct / 25)];
+}
+
+// ============================================================
+// CHATBOT
+// ============================================================
+const chatResponses = {
+  'requisito': 'Para postular necesitas: promedio ≥ 70/100, haber cursado al menos el 50% de tu carrera, pasaporte vigente y carta de recomendación docente. ¿Quieres más detalles sobre algún requisito específico?',
+  'costo': 'Los costos varían por país. España: $500-700/mes. México: $300-450/mes. Argentina: $200-350/mes. Chile: $400-600/mes. Usa nuestra 🧮 Calculadora de Costos para un estimado personalizado.',
+  'españa': '🇪🇸 España es el destino más popular. Universidad de Barcelona, Complutense y Politécnica de Madrid tienen convenios activos. El costo de vida es aproximadamente $600-900/mes. ¿Te interesa saber los requisitos específicos?',
+  'mexico': '🇲🇽 México ofrece excelentes programas. La UNAM e IBERO tienen convenios vigentes. Costo de vida aproximado: $350-500/mes. Ideal para carreras de Derecho, Negocios e Ingeniería.',
+  'argentina': '🇦🇷 Argentina — La UBA (Universidad de Buenos Aires) es una de las mejores de Latinoamérica. Costo de vida muy accesible: $200-350/mes. Gran opción para Medicina y Derecho.',
+  'postula': 'El proceso de postulación tiene 5 pasos: 1) Elegir destino, 2) Verificar requisitos, 3) Preparar documentos, 4) Enviar solicitud a Internacionalización UNIFRANZ, 5) Esperar confirmación. ¿En qué paso estás?',
+  'documento': 'Los documentos principales son: ✓ Certificado de notas, ✓ Carta de motivación, ✓ Carta de recomendación, ✓ Copia de pasaporte, ✓ Formulario de postulación. Algunos programas piden carta de solvencia económica.',
+  'beca': '💰 Existen becas parciales a través de programas Erasmus+, AUIP y convenios bilaterales. Te recomendamos contactar directamente a internacionalizacion@unifranz.edu.bo para conocer las becas disponibles según tu destino.',
+  'hola': '¡Hola! 😊 Estoy aquí para ayudarte con todo lo relacionado a intercambios estudiantiles. Puedes preguntarme sobre requisitos, costos, destinos, documentos o el proceso de postulación.',
+  'default': 'Gracias por tu consulta. Para información específica te recomiendo contactar directamente a la Oficina de Internacionalización de UNIFRANZ: 📧 internacionalizacion@unifranz.edu.bo. También puedes explorar nuestras herramientas interactivas arriba.'
+};
+
+function getBotResponse(msg) {
+  const m = msg.toLowerCase();
+  for (const [key, val] of Object.entries(chatResponses)) {
+    if (m.includes(key)) return val;
+  }
+  return chatResponses.default;
+}
+
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  const container = document.getElementById('chatMessages');
+  container.innerHTML += `<div class="chat-msg user">${msg}</div>`;
+  input.value = '';
+  container.scrollTop = container.scrollHeight;
+  setTimeout(() => {
+    const typing = document.createElement('div');
+    typing.className = 'chat-msg bot';
+    typing.textContent = '...';
+    container.appendChild(typing);
+    container.scrollTop = container.scrollHeight;
+    setTimeout(() => {
+      typing.textContent = getBotResponse(msg);
+      container.scrollTop = container.scrollHeight;
+    }, 900);
+  }, 300);
+}
+
+// ============================================================
+// SMOOTH SCROLL
+// ============================================================
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const href = a.getAttribute('href');
+    if (href === '#') return;
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
